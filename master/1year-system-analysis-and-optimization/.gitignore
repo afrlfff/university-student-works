@@ -1,1 +1,11 @@
+.codex/
+.venv/
 output/
+
+__pycache__/
+*.pyc
+
+docs
+study
+
+PLAN.EXP/

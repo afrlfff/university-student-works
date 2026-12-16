@@ -8,8 +8,8 @@ A = 10.0
 SAMPLE_SIZES = (100, 1000, 10000)
 SEED = 42
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = SCRIPT_DIR / "output/"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+OUTPUT_DIR = ROOT_DIR / "output/"
 
 
 class Distribution:
@@ -65,8 +65,6 @@ def theoretical_density(distribution, x):
 
 
 def main():
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
     distributions = [Distribution.UNIFORM, Distribution.EXPONENTIAL, Distribution.TRIANGULAR]
     rng = np.random.default_rng(SEED)
 
@@ -77,6 +75,7 @@ def main():
     names = ["Равномерное", "Показательное", "Треугольное"]
     max_x_values = [ALPHA, max(6 / LAMBDA, max(all_samples[n][Distribution.EXPONENTIAL].max() for n in SAMPLE_SIZES)), A]
 
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     for distribution in distributions:
         theory_mean = theory_means[distribution]
