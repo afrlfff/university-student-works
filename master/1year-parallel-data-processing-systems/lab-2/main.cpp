@@ -144,6 +144,7 @@ int main(int argc, char* argv[])
                 sum += data[i];
             }
 
+            MPI_Send(&sum, 1, MPI_INT, 0, 0, MPI_COMM_WORLD);
 
             delete[] data;
         }
