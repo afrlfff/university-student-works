@@ -1,0 +1,11 @@
+.venv/
+venv/
+
+output/
+data/
+
+__pycache__/
+*.py[cod]
+
+.codex/
+AGENTS.md
